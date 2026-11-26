@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vehicle Intelligence | Traffic Overview</title>
+  <meta name="description" content="Traffic monitoring, vehicle records, number plate recognition and speed analysis." />
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Primary navigation">
+      <a class="brand" href="#" data-view="overviewView" aria-label="Vehicle Intelligence overview">
+        <span class="brand-mark" aria-hidden="true">
+          <img src="/static/images/vehicle-logo.png" alt="" />
+        </span>
+        <span class="brand-copy">
+          <span class="brand-name">Vehicle Intelligence</span>
+          <span class="brand-caption">Traffic operations</span>
+        </span>
+      </a>
+
+      <p class="nav-caption">Workspace</p>
+      <nav class="side-nav">
+        <a class="nav-link active" href="#overview" data-view="overviewView" aria-current="page">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="5" rx="1.5"/><rect x="13" y="10" width="8" height="11" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/></svg>
+          <span>Overview</span>
+        </a>
+        <a class="nav-link" href="#video-analysis" data-view="videoAnalysisView">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="13" height="14" rx="2"/><path d="m16 10 5-3v10l-5-3"/><path d="m8 9 4 3-4 3V9Z"/></svg>
+          <span>Video Analysis</span>
+        </a>
+        <a class="nav-link" href="#vehicle-records" data-view="vehicleRecordsView">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 14.5h18l-1.6-5.2a2 2 0 0 0-1.9-1.4H6.5a2 2 0 0 0-1.9 1.4L3 14.5Z"/><path d="M4 14.5v3A1.5 1.5 0 0 0 5.5 19H7m13-4.5v3a1.5 1.5 0 0 1-1.5 1.5H17M7 19h10"/><circle cx="7.5" cy="15.5" r="1"/><circle cx="16.5" cy="15.5" r="1"/></svg>
+          <span>Vehicle Records</span>
+        </a>
+        <a class="nav-link" href="#number-plates" data-view="numberPlatesView">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10v4m3-4v4m3-4v4m3-4v4"/></svg>
+          <span>Number Plates</span>
+        </a>
+        <a class="nav-link" href="#speed-calibration" data-view="speedCalibrationView">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18a8 8 0 1 1 16 0"/><path d="m12 14 4-4"/><path d="M8 18h8"/></svg>
+          <span>Speed &amp; Calibration</span>
+        </a>
+        <a class="nav-link" href="#reports" data-view="reportsView">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M14 3v5h5M8 12h8M8 16h8"/></svg>
+          <span>Reports</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <span class="status-dot loading" id="statusDot" aria-hidden="true"></span>
+        <span id="statusText" role="status">Connecting to services</span>
+      </div>
+    </aside>
+
+    <div class="workspace">
+      <header class="topbar">
+        <button class="icon-button mobile-nav-toggle" id="mobileNavToggle" type="button" aria-label="Open navigation" aria-expanded="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <div class="topbar-title">
+          <span class="topbar-eyebrow">Traffic operations</span>
+          <span class="topbar-page" id="topbarPageTitle">Overview</span>
+        </div>
+        <div class="topbar-actions">
+          <span class="service-indicator"><span class="status-dot loading" id="topbarStatusDot" aria-hidden="true"></span><span id="topbarStatusText">Checking services</span></span>
+        </div>
+      </header>
+
+      <main class="main-content">
+        <section class="page-view" id="overviewView" aria-labelledby="overviewHeading">
+          <div class="page-heading">
+            <div>
+              <p class="eyebrow">Monitoring</p>
+              <h1 id="overviewHeading">Traffic Overview</h1>
+              <p class="page-description">A current view of processing activity and detected road users.</p>
+            </div>
+            <button class="btn btn-primary" id="overviewAnalyzeBtn" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+              New video analysis
+            </button>
+          </div>
+
+          <div class="metric-grid" aria-label="Traffic processing metrics">
+            <article class="metric-card">
+              <div class="metric-top"><span class="metric-label">Vehicles detected</span><span class="metric-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 14.5h18l-1.6-5.2a2 2 0 0 0-1.9-1.4H6.5a2 2 0 0 0-1.9 1.4L3 14.5Z"/><path d="M4 14.5v3A1.5 1.5 0 0 0 5.5 19H7m13-4.5v3a1.5 1.5 0 0 1-1.5 1.5H17"/></svg></span></div>
+              <div class="metric-value" id="totalVehiclesMetric">—</div>
+              <div class="metric-note">Across completed processing jobs</div>
+            </article>
+            <article class="metric-card">
+              <div class="metric-top"><span class="metric-label">Number plates recognized</span><span class="metric-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10v4m3-4v4m3-4v4m3-4v4"/></svg></span></div>
+              <div class="metric-value" id="totalPlatesMetric">—</div>
+              <div class="metric-note">Vehicle-associated and unmatched reads</div>
+            </article>
+            <article class="metric-card">
+              <div class="metric-top"><span class="metric-label">Videos processed</span><span class="metric-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="13" height="14" rx="2"/><path d="m16 10 5-3v10l-5-3"/></svg></span></div>
+              <div class="metric-value" id="totalVideosMetric">—</div>
+              <div class="metric-note">Completed videos in this app session</div>
+            </article>
+          </div>
+
+          <section class="panel" aria-labelledby="recentJobsHeading">
+            <div class="panel-heading">
+              <div><h2 id="recentJobsHeading">Recent processing history</h2><p>Jobs held by the current application session.</p></div>
+              <div class="panel-tools">
+                <label class="sr-only" for="recentJobSearch">Search processing history</label>
+                <input class="form-input search-input" id="recentJobSearch" type="search" placeholder="Search files" />
+                <label class="sr-only" for="recentJobFilter">Filter processing status</label>
+                <select class="form-input select-input" id="recentJobFilter">
+                  <option value="all">All statuses</option><option value="done">Completed</option><option value="processing">Processing</option><option value="error">Failed</option><option value="uploaded">Uploaded</option><option value="queued">Queued</option>
+                </select>
+                <label class="sr-only" for="recentJobDateFilter">Filter history by date</label>
+                <input class="form-input date-input" id="recentJobDateFilter" type="date" />
+                <button class="btn btn-secondary btn-compact" id="overviewRefreshBtn" type="button">Refresh</button>
+              </div>
+            </div>
+            <div class="table-scroll">
+              <table class="data-table">
+                <thead><tr><th>File</th><th>Media</th><th>Status</th><th>Vehicles</th><th>Plates</th><th>Submitted</th><th></th></tr></thead>
+                <tbody id="recentJobsBody"><tr><td class="empty-cell" colspan="7">Loading processing history…</td></tr></tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="panel" aria-labelledby="recentVehiclesHeading">
+            <div class="panel-heading">
+              <div><h2 id="recentVehiclesHeading">Recent vehicle records</h2><p>Latest detections from completed jobs.</p></div>
+              <button class="text-button" type="button" data-view="vehicleRecordsView">View all records</button>
+            </div>
+            <div class="table-scroll">
+              <table class="data-table">
+                <thead><tr><th>Vehicle</th><th>Type</th><th>Registration</th><th>First seen</th><th>Speed</th><th>Recognition</th></tr></thead>
+                <tbody id="overviewVehiclesBody"><tr><td class="empty-cell" colspan="6">No completed vehicle records in this session.</td></tr></tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+
+        <section class="page-view hidden" id="videoAnalysisView" aria-labelledby="videoAnalysisHeading">
+          <div class="page-heading">
+            <div><p class="eyebrow">Analysis workspace</p><h1 id="videoAnalysisHeading">Video Analysis</h1><p class="page-description">Upload traffic footage, configure the camera, calibrate when needed, and review annotated results.</p></div>
+          </div>
+
+          <section class="panel workflow-panel" id="uploadSection" aria-labelledby="uploadHeading">
+            <div class="panel-heading"><div><span class="step-label">01 / INPUT</span><h2 id="uploadHeading">Add traffic footage</h2><p>Upload a video or still image for vehicle and number-plate processing.</p></div></div>
+            <div class="panel-body">
+              <div class="upload-zone" id="dropZone" role="region" aria-label="Video or image upload drop zone" tabindex="0">
+                <div class="upload-icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><path d="M24 32V12m0 0-8 8m8-8 8 8" /><path d="M11 31v7h26v-7" /></svg></div>
+                <p class="upload-primary">Drag and drop your file here</p>
+                <p class="upload-secondary">or choose a file from your device</p>
+                <label class="btn btn-secondary" for="fileInput">Browse files</label>
+                <input type="file" id="fileInput" accept="video/*,image/*,.mp4,.avi,.mov,.mkv,.wmv,.flv,.webm,.m4v,.jpg,.jpeg,.png,.bmp,.webp,.tif,.tiff" hidden />
+                <p class="upload-hint">MP4, AVI, MOV, MKV, WMV, WebM · JPG, PNG, BMP, WebP · up to 500 MB</p>
+              </div>
+              <div class="video-meta-card hidden" id="videoMetaCard">
+                <video id="videoPreview" controls preload="metadata" class="video-preview-el hidden"></video>
+                <img id="imagePreview" alt="Uploaded media preview" class="video-preview-el hidden" />
+                <div class="meta-grid" id="metaGrid"></div>
+              </div>
+              <div class="alert hidden" id="uploadError" role="alert"></div>
+              <div class="progress-row hidden" id="uploadProgress" aria-live="polite">
+                <div class="progress-label" id="uploadProgressLabel">Uploading…</div>
+                <div class="progress-bar-track"><div class="progress-bar-fill" id="uploadProgressFill" style="width:0%"></div></div>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel hidden workflow-panel" id="configSection" aria-labelledby="configHeading">
+            <div class="panel-heading"><div><span class="step-label">02 / CONFIGURATION</span><h2 id="configHeading">Processing setup</h2><p>Select the camera context. Calibration is used only when reliable speed estimation is required.</p></div></div>
+            <div class="panel-body">
+              <fieldset class="fieldset">
+                <legend>Camera type</legend>
+                <div class="radio-group">
+                  <label class="radio-card" id="lbl-fixed"><input type="radio" name="cameraType" id="camFixed" value="fixed" /><span class="radio-card-inner"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-2h6l2 2h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span class="radio-title">Fixed camera</span><span class="radio-desc">Roadside or CCTV</span></span></label>
+                  <label class="radio-card" id="lbl-moving"><input type="radio" name="cameraType" id="camMoving" value="moving" /><span class="radio-card-inner"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 14 2-5h11l3 5v4H3z"/><path d="M7 9 9 6h5l2 3"/><circle cx="7" cy="18" r="1.5"/><circle cx="16" cy="18" r="1.5"/></svg><span class="radio-title">Moving camera</span><span class="radio-desc">Dashcam or mobile unit</span></span></label>
+                  <label class="radio-card" id="lbl-unknown"><input type="radio" name="cameraType" id="camUnknown" value="unknown" checked /><span class="radio-card-inner"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9a2.5 2.5 0 1 1 4.7 1.2c-.8 1.1-2.3 1.3-2.3 3"/><path d="M12 17h.01"/></svg><span class="radio-title">Not specified</span><span class="radio-desc">Speed may be unavailable</span></span></label>
+                </div>
+              </fieldset>
+
+              <div class="calib-panel hidden" id="calibPanel">
+                <div class="section-title-row"><div><span class="step-label">OPTIONAL</span><h3 class="sub-heading">Speed calibration</h3></div><button class="text-button" type="button" data-view="speedCalibrationView">About calibration</button></div>
+                <div class="tabs" role="tablist">
+                  <button class="tab-btn active" id="tabHomography" type="button" data-tab="homography" role="tab" aria-selected="true">Homography · 4 point</button>
+                  <button class="tab-btn" id="tabTwoGate" type="button" data-tab="two_gate" role="tab" aria-selected="false">Two-gate</button>
+                </div>
+                <div class="tab-content active" id="tabContentHomography">
+                  <p class="calib-help">Select four corners of a rectangular road region, clockwise from the top-left, then enter its real-world dimensions.</p>
+                  <div class="frame-wrap" id="frameWrap"><img id="calibFrame" class="calib-frame" alt="Video frame for calibration" /><canvas id="calibCanvas" class="calib-canvas"></canvas><div class="frame-loader hidden" id="frameLoader">Loading frame…</div></div>
+                  <p class="point-status" id="pointStatus">0 / 4 points selected</p>
+                  <button class="btn btn-tertiary btn-compact" id="clearPointsBtn" type="button">Clear points</button>
+                  <div class="dim-inputs">
+                    <label class="form-label">Road width (m)<input type="number" id="realWidth" min="0.1" step="0.1" placeholder="e.g. 7.0" class="form-input" /></label>
+                    <label class="form-label">Road length (m)<input type="number" id="realLength" min="0.1" step="0.1" placeholder="e.g. 20.0" class="form-input" /></label>
+                  </div>
+                  <button class="btn btn-primary" id="applyHomographyBtn" type="button" disabled>Apply homography</button>
+                  <div class="alert hidden" id="calibError" role="alert"></div><div class="alert alert-success hidden" id="calibSuccess" role="status"></div>
+                </div>
+                <div class="tab-content" id="tabContentTwoGate">
+                  <p class="calib-help">Enter two horizontal gate-line coordinates and their measured real-world separation.</p>
+                  <div class="dim-inputs">
+                    <label class="form-label">Gate A Y (pixels)<input type="number" id="gateAY" min="0" step="1" placeholder="e.g. 200" class="form-input" /></label>
+                    <label class="form-label">Gate B Y (pixels)<input type="number" id="gateBY" min="0" step="1" placeholder="e.g. 400" class="form-input" /></label>
+                    <label class="form-label">Separation (m)<input type="number" id="gateSep" min="0.1" step="0.1" placeholder="e.g. 10.0" class="form-input" /></label>
+                  </div>
+                  <div class="alert alert-warn" role="note">Two-gate measurements assume the gate lines span a single lane with limited perspective distortion.</div>
+                  <button class="btn btn-primary" id="applyGateBtn" type="button">Apply two-gate calibration</button>
+                  <div class="alert hidden" id="gateCalibError" role="alert"></div><div class="alert alert-success hidden" id="gateCalibSuccess" role="status"></div>
+                </div>
+              </div>
+
+              <div class="alert alert-warn hidden" id="movingCamWarn" role="note">Moving-camera mode: speed estimation is unavailable. Vehicle detection and plate recognition remain enabled.</div>
+              <div class="action-row"><button class="btn btn-primary" id="startProcessBtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 10 6-10 6V6Z"/></svg>Start processing</button></div>
+            </div>
+          </section>
+
+          <section class="panel hidden workflow-panel" id="processingSection" aria-labelledby="processingHeading">
+            <div class="panel-heading"><div><span class="step-label">03 / PROCESSING</span><h2 id="processingHeading">Processing job</h2><p>Detection and recognition are running for the selected media.</p></div></div>
+            <div class="panel-body">
+              <div class="proc-status-row"><div class="spinner" id="procSpinner" aria-hidden="true"></div><span id="procStatusText">Starting…</span></div>
+              <div class="progress-bar-track large"><div class="progress-bar-fill" id="procProgressFill" style="width:0%"></div></div>
+              <p class="proc-msg" id="procMsg" aria-live="polite"></p>
+              <div class="alert hidden" id="procError" role="alert"></div>
+            </div>
+          </section>
+
+          <section class="panel hidden workflow-panel" id="resultsSection" aria-labelledby="resultsHeading">
+            <div class="panel-heading"><div><span class="step-label">04 / RESULTS</span><h2 id="resultsHeading">Analysis results</h2><p>Review detections, recognition and available speed estimates.</p></div></div>
+            <div class="panel-body">
+              <div class="stats-grid" id="statsGrid"></div><div id="statusBanners"></div>
+              <div class="result-video-wrap hidden" id="resultVideoWrap"><h3 class="sub-heading">Annotated media</h3><video id="resultVideo" controls class="video-preview-el result-video hidden"></video><img id="resultImage" alt="Annotated detection result" class="video-preview-el result-video hidden" /><p class="hint-text">Download the annotated media for a local copy.</p></div>
+              <div class="download-row"><a class="btn btn-primary hidden" id="downloadVideoBtn" href="#" download>Download annotated media</a><a class="btn btn-secondary hidden" id="downloadReportBtn" href="#" download>Download CSV report</a></div>
+              <div class="table-wrap hidden" id="standalonePlateWrap"><h3 class="sub-heading">Plates read without vehicle detection</h3><div class="table-scroll"><table class="data-table" aria-label="Standalone number plate results"><thead><tr><th>Plate</th><th>OCR confidence</th><th>Plate detection confidence</th></tr></thead><tbody id="standalonePlateTableBody"></tbody></table></div></div>
+              <div class="table-wrap"><h3 class="sub-heading">Vehicle detections</h3><div class="table-scroll"><table class="data-table" aria-label="Vehicle detection results"><thead><tr><th>ID</th><th>Class</th><th>First seen</th><th>Last seen</th><th>Plate</th><th>OCR confidence</th><th>Speed</th><th>Calibration</th></tr></thead><tbody id="vehicleTableBody"></tbody></table></div></div>
+              <div class="action-row"><button class="btn btn-tertiary" id="newJobBtn" type="button">Analyze another file</button></div>
+            </div>
+          </section>
+        </section>
+
+        <section class="page-view hidden" id="vehicleRecordsView" aria-labelledby="vehicleRecordsHeading">
+          <div class="page-heading"><div><p class="eyebrow">Detection data</p><h1 id="vehicleRecordsHeading">Vehicle Records</h1><p class="page-description">Detected vehicles from completed jobs held in this application session.</p></div></div>
+          <section class="panel">
+            <div class="panel-heading"><div><h2>Vehicle detections</h2><p>Unavailable speeds are shown as such; they are never represented as zero.</p></div><div class="panel-tools"><label class="sr-only" for="vehicleSearch">Search vehicle records</label><input class="form-input search-input" id="vehicleSearch" type="search" placeholder="Search records" /><label class="sr-only" for="vehicleTypeFilter">Filter by vehicle type</label><select class="form-input select-input" id="vehicleTypeFilter"><option value="all">All vehicle types</option></select></div></div>
+            <div class="table-scroll"><table class="data-table"><thead><tr><th><button class="sort-button" data-sort-vehicle="id">Vehicle ID</button></th><th><button class="sort-button" data-sort-vehicle="type">Vehicle type</button></th><th>Registration</th><th><button class="sort-button" data-sort-vehicle="time">First seen</button></th><th>Tracking status</th><th><button class="sort-button" data-sort-vehicle="speed">Speed</button></th><th>Recognition</th></tr></thead><tbody id="vehicleRecordsBody"><tr><td class="empty-cell" colspan="7">Loading vehicle records…</td></tr></tbody></table></div>
+            <div class="table-footer"><span id="vehicleRecordCount">0 records</span><div class="pagination" id="vehiclePagination"></div></div>
+          </section>
+        </section>
+
+        <section class="page-view hidden" id="numberPlatesView" aria-labelledby="numberPlatesHeading">
+          <div class="page-heading"><div><p class="eyebrow">Recognition data</p><h1 id="numberPlatesHeading">Number Plates</h1><p class="page-description">Recognized registration numbers and their association with detected vehicles.</p></div></div>
+          <section class="panel">
+            <div class="panel-heading"><div><h2>Plate recognition records</h2><p>Unmatched reads are retained without assigning a vehicle ID.</p></div><div class="panel-tools"><label class="sr-only" for="plateSearch">Search plate records</label><input class="form-input search-input" id="plateSearch" type="search" placeholder="Search plates" /><label class="sr-only" for="plateAssociationFilter">Filter vehicle association</label><select class="form-input select-input" id="plateAssociationFilter"><option value="all">All associations</option><option value="associated">Vehicle associated</option><option value="unmatched">Unmatched</option></select></div></div>
+            <div class="table-scroll"><table class="data-table"><thead><tr><th>Plate crop</th><th>Registration number</th><th>Detection time</th><th>Detection confidence</th><th>OCR confidence</th><th>Vehicle ID</th><th>Vehicle type</th><th>Recognition status</th></tr></thead><tbody id="plateRecordsBody"><tr><td class="empty-cell" colspan="8">Loading plate records…</td></tr></tbody></table></div>
+            <div class="table-footer"><span id="plateRecordCount">0 records</span><div class="pagination" id="platePagination"></div></div>
+            <p class="panel-footnote">A plate crop is shown when the completed job retained one. Older session records may not include a crop image.</p>
+          </section>
+        </section>
+
+        <section class="page-view hidden" id="speedCalibrationView" aria-labelledby="speedCalibrationHeading">
+          <div class="page-heading"><div><p class="eyebrow">Measurement setup</p><h1 id="speedCalibrationHeading">Speed &amp; Calibration</h1><p class="page-description">Speed estimates are available only when the camera context and calibration support them.</p></div><button class="btn btn-primary" id="openVideoAnalysisBtn" type="button">Open analysis workspace</button></div>
+          <section class="panel">
+            <div class="panel-heading"><div><h2>Calibration workflow</h2><p>Calibration is configured for a specific uploaded video and is not a global camera setting.</p></div></div>
+            <div class="panel-body calibration-guide">
+              <div class="guide-item"><span class="guide-index">01</span><div><h3>Choose camera type</h3><p>Select a fixed camera to enable calibration. Moving-camera speed estimates are unavailable.</p></div></div>
+              <div class="guide-item"><span class="guide-index">02</span><div><h3>Set a measurement method</h3><p>Use four-point homography with measured road dimensions, or two-gate calibration with a known separation.</p></div></div>
+              <div class="guide-item"><span class="guide-index">03</span><div><h3>Review actual availability</h3><p>When calibration or tracking is insufficient, the result remains unavailable rather than displaying a fabricated zero speed.</p></div></div>
+              <div class="calibration-current"><span class="status-label">Latest completed job</span><strong id="calibrationLatestJob">No completed jobs in this session</strong><span id="calibrationLatestStatus">Upload a video to configure its calibration.</span></div>
+            </div>
+          </section>
+        </section>
+
+        <section class="page-view hidden" id="reportsView" aria-labelledby="reportsHeading">
+          <div class="page-heading"><div><p class="eyebrow">Exports</p><h1 id="reportsHeading">Reports</h1><p class="page-description">Download CSV reports and annotated media for completed jobs.</p></div></div>
+          <section class="panel">
+            <div class="panel-heading"><div><h2>Processing reports</h2><p>Only completed jobs with available files offer downloads.</p></div><div class="panel-tools"><label class="sr-only" for="reportSearch">Search reports</label><input class="form-input search-input" id="reportSearch" type="search" placeholder="Search files" /><label class="sr-only" for="reportFilter">Filter reports</label><select class="form-input select-input" id="reportFilter"><option value="all">All jobs</option><option value="done">Completed</option><option value="error">Failed</option><option value="processing">In progress</option></select></div></div>
+            <div class="table-scroll"><table class="data-table"><thead><tr><th>Source file</th><th>Type</th><th>Vehicles</th><th>Plate reads</th><th>Processed</th><th>CSV report</th><th>Annotated media</th></tr></thead><tbody id="reportsTableBody"><tr><td class="empty-cell" colspan="7">Loading reports…</td></tr></tbody></table></div>
+            <div class="table-footer"><span id="reportCount">0 jobs</span><div class="pagination" id="reportPagination"></div></div>
+          </section>
+        </section>
+      </main>
+      <footer class="app-footer"><span>Vehicle Intelligence</span><span id="sessionNote">Session history is held in memory by the local application.</span></footer>
+    </div>
+  </div>
+  <div class="sidebar-scrim hidden" id="sidebarScrim"></div>
+  <script src="/static/js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+# ── Python ──────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# ── Virtual environments ─────────────────────────────────────
+.venv/
+venv/
+ENV/
+env/
+
+# ── Environment & secrets ────────────────────────────────────
+.env
+*.env.local
+
+# ── Model weights (large binary files) ──────────────────────
+models/*.pt
+models/*.pth
+models/*.onnx
+models/*.engine
+models/*.safetensors
+PaddleOCR/
+!models/README.md
+
+# ── Uploaded and generated videos ───────────────────────────
+uploads/
+outputs/
+reports/
+
+# ── Training artefacts ───────────────────────────────────────
+runs/
+training/__pycache__/
+
+# ── Datasets ─────────────────────────────────────────────────
+*.zip
+*.tar.gz
+datasets/
+
+# ── Pytest ───────────────────────────────────────────────────
+.pytest_cache/
+htmlcov/
+.coverage
+
+# ── IDE ──────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ── OS ───────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db

@@ -1,0 +1,36 @@
+# plate_dataset.yaml.example
+#
+# Example dataset configuration for training a YOLO number-plate detector.
+# Rename this file to plate_dataset.yaml and fill in the correct paths.
+#
+# Dataset format: Ultralytics YOLO detection format.
+#   - Each image has a corresponding .txt annotation file.
+#   - Each line in the annotation file: <class_id> <cx> <cy> <w> <h>
+#     where coordinates are normalised to [0, 1] relative to the image size.
+#   - For a single-class plate detector, class_id is always 0.
+#
+# Recommended public datasets (verify licensing before use):
+#   - Roboflow: search "license plate detection" (multiple free datasets)
+#   - OpenImages (license plate subset)
+#   - Custom collected and labelled footage
+#
+# Directory layout expected:
+#   dataset/
+#     images/
+#       train/   ← training images
+#       val/     ← validation images
+#       test/    ← (optional) test images
+#     labels/
+#       train/   ← .txt annotations matching images/train/
+#       val/     ← .txt annotations matching images/val/
+#       test/    ← (optional)
+
+path: /path/to/your/dataset   # ← EDIT THIS: absolute path to dataset root
+
+train: images/train
+val:   images/val
+# test: images/test            # uncomment if you have a test split
+
+nc: 1                          # number of classes (always 1 for plate-only detection)
+names:
+  - license_plate
