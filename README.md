@@ -3,6 +3,9 @@
 AI-powered web application for vehicle detection, number-plate recognition, and speed estimation from traffic videos.
 
 ---
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/82924340-2e55-4e4e-bdd1-7740bd137c5c" />
+<img width="1920" height="891" alt="image" src="https://github.com/user-attachments/assets/dfe3c8e7-c46b-47bb-9666-e40c2ea432cb" />
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/3c1f1a70-a59d-4383-a1b0-6a88a2c3dd1e" />
 
 ## Project Overview
 
