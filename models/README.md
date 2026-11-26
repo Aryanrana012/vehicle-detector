@@ -1,5 +1,6 @@
-                                          # Disclaimer 
-model best.pt and ocr_num.safetensors were failed to upload in github due to size issues i will add them in the releases download them and add in the models and don,t change the name 
+  # Disclaimer 🚧🚧🚧🚧🚧🚧🚧🚧🚧🚧🚧🚧🚧🚧🚧🚧🚧🚧🚧🚧🚧🚧🚧🚧🚧🚧🚧🚧🚧🚧🚧🚧🚧🚧🚧🚧🚧🚧🚧🚧🚧🚧🚧🚧🚧🚧🚧🚧
+Model best.pt and ocr_num.safetensors were failed to upload in github due to size issues i will add them in the releases download them and add in the models and don,t change the name 
+# 🚧🚧🚧🚧🚧🚧🚧🚧🚧🚧🚧🚧🚧🚧🚧🚧🚧🚧🚧🚧🚧🚧🚧🚧🚧🚧🚧🚧🚧🚧🚧🚧🚧🚧🚧🚧🚧🚧🚧🚧🚧🚧🚧🚧🚧🚧🚧🚧
 
 
 
